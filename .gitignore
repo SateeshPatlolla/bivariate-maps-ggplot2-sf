@@ -1,1 +1,7 @@
 tmp
+.env
+.DS_Store
+iowa/.env
+iowa/*.duckdb
+iowa/*.manifest.json
+iowa/.acs_cache/

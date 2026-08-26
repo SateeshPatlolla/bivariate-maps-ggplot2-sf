@@ -1,0 +1,31 @@
+# acs-ingest configuration
+# -------------------------
+# Edit the values below, then run:  acs-ingest run
+#
+# Your Census API key is NOT stored here. Provide it via the CENSUS_API_KEY
+# environment variable, a `.env` file next to this config, or `--api-key`.
+# Get a free key at https://api.census.gov/data/key_signup.html
+
+# Which states to pull, by USPS abbreviation (e.g. IA, CA, NY).
+states:
+  - IA
+
+# What to pull. Each report groups one or more ACS variable codes.
+reports:
+  - name: bivariate_income_inequality
+    variables:
+      # Variable codes come from the Census ACS. The code prefix selects the
+      # endpoint automatically: B/C -> detailed, S -> subject, DP -> data profile.
+      - code: B19013_001E        # Median household income - true block-group resolution
+        geographies: [block_group]
+      - code: B19083_001E        # Gini Index of Income Inequality - not published below tract
+        geographies: [tract]
+
+  - name: bivariate_health_inequality
+    variables:
+      - code: S2701_C05_001E     # Percent uninsured - Subject Table, tract-level only
+        geographies: [tract]
+      - code: S1701_C03_001E     # Percent below poverty - Subject Table, tract-level only
+        geographies: [tract]
+
+# Supported geographies: block_group, tract, county
